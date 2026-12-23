@@ -1,0 +1,273 @@
+{
+  "corpus_size": 1400,
+  "query_count": 16,
+  "methods": {
+    "bm25": {
+      "Recall@1": 0.9375,
+      "Recall@5": 1,
+      "Recall@10": 1,
+      "MRR": 0.9583333333333334,
+      "mean_ms": 0.2510125004846486,
+      "cases": [
+        {
+          "query": "British coachbuilding business in Farnham Surrey that ceased operations in 1972",
+          "expected_id": 0,
+          "rank": 1
+        },
+        {
+          "query": "German manufacturer making writing implements and famous highlighter pens",
+          "expected_id": 1,
+          "rank": 1
+        },
+        {
+          "query": "British curriculum institution in Oud Metha with nursery in Jumeirah and pupils aged 3 to 18",
+          "expected_id": 40000,
+          "rank": 1
+        },
+        {
+          "query": "American novelist and illustrator who authored The Night Circus",
+          "expected_id": 80000,
+          "rank": 1
+        },
+        {
+          "query": "Algerian French visual artist inspired by Arab Berber Andalusian geometric motifs",
+          "expected_id": 80001,
+          "rank": 1
+        },
+        {
+          "query": "Russian downhill skier who participated in the Sochi winter games",
+          "expected_id": 120001,
+          "rank": 3
+        },
+        {
+          "query": "A former Thunder Bay mayor who became a member of the Canadian federal parliament",
+          "expected_id": 160001,
+          "rank": 1
+        },
+        {
+          "query": "Prewar American air force fighter proposal submitted by widow Marguerite Clark Williams",
+          "expected_id": 200000,
+          "rank": 1
+        },
+        {
+          "query": "Historic agricultural estate near Avon in Livingston County New York around 640 acres",
+          "expected_id": 240000,
+          "rank": 1
+        },
+        {
+          "query": "Romanian waterway flowing into the Camenca River",
+          "expected_id": 280000,
+          "rank": 1
+        },
+        {
+          "query": "A settlement in Iran's East Azerbaijan Province with 137 inhabitants recorded in 2006",
+          "expected_id": 320000,
+          "rank": 1
+        },
+        {
+          "query": "Atlantic strawberry cockle, a marine two-shelled mollusc in the Cardiidae family",
+          "expected_id": 360001,
+          "rank": 1
+        },
+        {
+          "query": "Tropical carnivorous herb commonly called the fringed bladderwort",
+          "expected_id": 400000,
+          "rank": 1
+        },
+        {
+          "query": "Greek singer Elli Kokkinou first record released by Sony Music Greece in 1999",
+          "expected_id": 440001,
+          "rank": 1
+        },
+        {
+          "query": "1933 courtroom motion picture starring Lee Tracy, Madge Evans and Frank Morgan",
+          "expected_id": 480000,
+          "rank": 1
+        },
+        {
+          "query": "A Japanese children's book series by Yutaka Hara adapted into television animation",
+          "expected_id": 520000,
+          "rank": 1
+        }
+      ]
+    },
+    "dense": {
+      "Recall@1": 0.875,
+      "Recall@5": 0.9375,
+      "Recall@10": 1,
+      "MRR": 0.90625,
+      "mean_ms": 4.0047250004136,
+      "cases": [
+        {
+          "query": "British coachbuilding business in Farnham Surrey that ceased operations in 1972",
+          "expected_id": 0,
+          "rank": 1
+        },
+        {
+          "query": "German manufacturer making writing implements and famous highlighter pens",
+          "expected_id": 1,
+          "rank": 1
+        },
+        {
+          "query": "British curriculum institution in Oud Metha with nursery in Jumeirah and pupils aged 3 to 18",
+          "expected_id": 40000,
+          "rank": 1
+        },
+        {
+          "query": "American novelist and illustrator who authored The Night Circus",
+          "expected_id": 80000,
+          "rank": 1
+        },
+        {
+          "query": "Algerian French visual artist inspired by Arab Berber Andalusian geometric motifs",
+          "expected_id": 80001,
+          "rank": 3
+        },
+        {
+          "query": "Russian downhill skier who participated in the Sochi winter games",
+          "expected_id": 120001,
+          "rank": 1
+        },
+        {
+          "query": "A former Thunder Bay mayor who became a member of the Canadian federal parliament",
+          "expected_id": 160001,
+          "rank": 1
+        },
+        {
+          "query": "Prewar American air force fighter proposal submitted by widow Marguerite Clark Williams",
+          "expected_id": 200000,
+          "rank": 1
+        },
+        {
+          "query": "Historic agricultural estate near Avon in Livingston County New York around 640 acres",
+          "expected_id": 240000,
+          "rank": 1
+        },
+        {
+          "query": "Romanian waterway flowing into the Camenca River",
+          "expected_id": 280000,
+          "rank": 1
+        },
+        {
+          "query": "A settlement in Iran's East Azerbaijan Province with 137 inhabitants recorded in 2006",
+          "expected_id": 320000,
+          "rank": 6
+        },
+        {
+          "query": "Atlantic strawberry cockle, a marine two-shelled mollusc in the Cardiidae family",
+          "expected_id": 360001,
+          "rank": 1
+        },
+        {
+          "query": "Tropical carnivorous herb commonly called the fringed bladderwort",
+          "expected_id": 400000,
+          "rank": 1
+        },
+        {
+          "query": "Greek singer Elli Kokkinou first record released by Sony Music Greece in 1999",
+          "expected_id": 440001,
+          "rank": 1
+        },
+        {
+          "query": "1933 courtroom motion picture starring Lee Tracy, Madge Evans and Frank Morgan",
+          "expected_id": 480000,
+          "rank": 1
+        },
+        {
+          "query": "A Japanese children's book series by Yutaka Hara adapted into television animation",
+          "expected_id": 520000,
+          "rank": 1
+        }
+      ]
+    },
+    "hybrid": {
+      "Recall@1": 1,
+      "Recall@5": 1,
+      "Recall@10": 1,
+      "MRR": 1.0,
+      "mean_ms": 7.417931250984111,
+      "cases": [
+        {
+          "query": "British coachbuilding business in Farnham Surrey that ceased operations in 1972",
+          "expected_id": 0,
+          "rank": 1
+        },
+        {
+          "query": "German manufacturer making writing implements and famous highlighter pens",
+          "expected_id": 1,
+          "rank": 1
+        },
+        {
+          "query": "British curriculum institution in Oud Metha with nursery in Jumeirah and pupils aged 3 to 18",
+          "expected_id": 40000,
+          "rank": 1
+        },
+        {
+          "query": "American novelist and illustrator who authored The Night Circus",
+          "expected_id": 80000,
+          "rank": 1
+        },
+        {
+          "query": "Algerian French visual artist inspired by Arab Berber Andalusian geometric motifs",
+          "expected_id": 80001,
+          "rank": 1
+        },
+        {
+          "query": "Russian downhill skier who participated in the Sochi winter games",
+          "expected_id": 120001,
+          "rank": 1
+        },
+        {
+          "query": "A former Thunder Bay mayor who became a member of the Canadian federal parliament",
+          "expected_id": 160001,
+          "rank": 1
+        },
+        {
+          "query": "Prewar American air force fighter proposal submitted by widow Marguerite Clark Williams",
+          "expected_id": 200000,
+          "rank": 1
+        },
+        {
+          "query": "Historic agricultural estate near Avon in Livingston County New York around 640 acres",
+          "expected_id": 240000,
+          "rank": 1
+        },
+        {
+          "query": "Romanian waterway flowing into the Camenca River",
+          "expected_id": 280000,
+          "rank": 1
+        },
+        {
+          "query": "A settlement in Iran's East Azerbaijan Province with 137 inhabitants recorded in 2006",
+          "expected_id": 320000,
+          "rank": 1
+        },
+        {
+          "query": "Atlantic strawberry cockle, a marine two-shelled mollusc in the Cardiidae family",
+          "expected_id": 360001,
+          "rank": 1
+        },
+        {
+          "query": "Tropical carnivorous herb commonly called the fringed bladderwort",
+          "expected_id": 400000,
+          "rank": 1
+        },
+        {
+          "query": "Greek singer Elli Kokkinou first record released by Sony Music Greece in 1999",
+          "expected_id": 440001,
+          "rank": 1
+        },
+        {
+          "query": "1933 courtroom motion picture starring Lee Tracy, Madge Evans and Frank Morgan",
+          "expected_id": 480000,
+          "rank": 1
+        },
+        {
+          "query": "A Japanese children's book series by Yutaka Hara adapted into television animation",
+          "expected_id": 520000,
+          "rank": 1
+        }
+      ]
+    }
+  }
+}

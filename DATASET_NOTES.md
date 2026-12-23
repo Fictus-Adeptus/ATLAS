@@ -1,0 +1,9 @@
+# Données ATLAS
+
+Le corpus livré contient 1 400 entrées authentiques de DBpedia 14 (100 par classe). Il est extrait des 100 premières lignes de chacun des 14 blocs de 40 000 lignes du split `train`, dans l’ordre d’origine. Il s’agit d’un périmètre de démonstration explicite, distinct du corpus de 14 000 entrées envisagé dans le compte rendu. Les identifiants sont les numéros de ligne du split source. Le texte est en anglais et sa casse, ses dates et ses accents sont conservés.
+
+Source et attribution : [fancyzhx/dbpedia_14](https://huggingface.co/datasets/fancyzhx/dbpedia_14), DBpedia/Wikipedia, Zhang, Zhao et LeCun (2015), licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Les adaptations consistent en un sous-ensemble, un changement de noms de champs et la normalisation des espaces. Elles sont mises à disposition sous cette même licence.
+
+Le modèle utilise les poids du [Sentence Transformer all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), export ONNX quantifié AVX2 officiel, révision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, licence Apache 2.0 reproduite dans `model/LICENSE.txt`. Le pooling moyen avec masque d’attention et la normalisation L2 reproduisent l'étape de production des embeddings du modèle. Pour la recherche dense, le modèle cible l'anglais.
+
+Le jeu d'évaluation `data/queries.json` contient 16 descriptions anglaises rédigées manuellement après consultation des fiches et avant mesure des recherches. Elles couvrent les 14 catégories, sans prétention de représentativité du corpus DBpedia complet. Une seule cible annotée par requête. Le calcul utilise le corpus livré dans son intégralité, sans filtrage de catégorie. Le MRR utilise le classement complet ; une cible absente reçoit un rang réciproque nul. Les durées excluent la production des extraits affichés.

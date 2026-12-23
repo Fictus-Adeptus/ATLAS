@@ -1,0 +1,18 @@
+[
+  {"query":"British coachbuilding business in Farnham Surrey that ceased operations in 1972", "entity_id":0},
+  {"query":"German manufacturer making writing implements and famous highlighter pens", "entity_id":1},
+  {"query":"British curriculum institution in Oud Metha with nursery in Jumeirah and pupils aged 3 to 18", "entity_id":40000},
+  {"query":"American novelist and illustrator who authored The Night Circus", "entity_id":80000},
+  {"query":"Algerian French visual artist inspired by Arab Berber Andalusian geometric motifs", "entity_id":80001},
+  {"query":"Russian downhill skier who participated in the Sochi winter games", "entity_id":120001},
+  {"query":"A former Thunder Bay mayor who became a member of the Canadian federal parliament", "entity_id":160001},
+  {"query":"Prewar American air force fighter proposal submitted by widow Marguerite Clark Williams", "entity_id":200000},
+  {"query":"Historic agricultural estate near Avon in Livingston County New York around 640 acres", "entity_id":240000},
+  {"query":"Romanian waterway flowing into the Camenca River", "entity_id":280000},
+  {"query":"A settlement in Iran's East Azerbaijan Province with 137 inhabitants recorded in 2006", "entity_id":320000},
+  {"query":"Atlantic strawberry cockle, a marine two-shelled mollusc in the Cardiidae family", "entity_id":360001},
+  {"query":"Tropical carnivorous herb commonly called the fringed bladderwort", "entity_id":400000},
+  {"query":"Greek singer Elli Kokkinou first record released by Sony Music Greece in 1999", "entity_id":440001},
+  {"query":"1933 courtroom motion picture starring Lee Tracy, Madge Evans and Frank Morgan", "entity_id":480000},
+  {"query":"A Japanese children's book series by Yutaka Hara adapted into television animation", "entity_id":520000}
+]
