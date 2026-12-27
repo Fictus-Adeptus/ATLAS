@@ -2,29 +2,31 @@
 setlocal
 cd /d "%~dp0"
 set PYTHONUTF8=1
-if not exist ".venv\Scripts\python.exe" (
-  py -3.12 -m venv .venv 2>nul
-  if not exist ".venv\Scripts\python.exe" python -m venv .venv
-)
-if not exist ".venv\Scripts\python.exe" (
-  echo Python 3.12 x64 est necessaire.
+set "PY=py -3.12"
+py -3.12 -V >nul 2>&1 || set "PY=python"
+if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
+%PY% -c "import sys; sys.exit(sys.version_info < (3, 11))" >nul 2>&1
+if errorlevel 1 (
+  echo Python 3.12 x64 est recommande. Consultez README.md.
   pause
   exit /b 1
 )
-".venv\Scripts\python.exe" -c "import numpy, onnxruntime, tokenizers" >nul 2>&1
+if not exist ".venv\Scripts\python.exe" %PY% -m venv .venv || goto :failure
+set "PY=.venv\Scripts\python.exe"
+%PY% -c "import numpy, onnxruntime, tokenizers" >nul 2>&1
 if errorlevel 1 (
   echo Installation des dependances ATLAS...
-  ".venv\Scripts\python.exe" -m pip install -r requirements.txt
-  if errorlevel 1 (
-    echo L'installation a echoue. Verifiez votre connexion Internet.
-    pause
-    exit /b 1
-  )
+  %PY% -m pip install -r requirements.txt || goto :failure
 )
 if /i "%~1"=="--eval" (
-  ".venv\Scripts\python.exe" evaluate.py
+  %PY% evaluate.py || goto :failure
   pause
-  exit /b %errorlevel%
+  exit /b 0
 )
-".venv\Scripts\python.exe" app.py --port 8766
-if errorlevel 1 pause
+%PY% app.py %* || goto :failure
+exit /b 0
+
+:failure
+echo Echec. Consultez le message ci-dessus et README.md.
+pause
+exit /b 1

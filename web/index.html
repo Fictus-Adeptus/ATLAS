@@ -1,22 +1,330 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d171b"><title>ATLAS — Explorer les entités</title>
-  <script>try{const t=localStorage.getItem('atlas-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-  <link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
-</head>
-<body>
-<header class="topbar"><div class="top-inner"><a class="brand" href="#search" aria-label="ATLAS, accueil"><span class="brand-mark">✳</span> ATLAS<span class="brand-dot">.</span></a><nav aria-label="Navigation"><button class="nav active" id="nav-search">Explorer</button><button class="nav" id="nav-eval">Évaluation</button><button class="nav" id="nav-saved">Comparateur <small id="saved-count">0</small></button></nav><div class="header-actions"><span class="online" id="status-model">Moteur local</span><button class="theme" id="theme-toggle" aria-label="Activer le thème clair" title="Changer de thème">☀</button></div></div></header>
-<main id="search-page">
-  <section class="hero"><div class="hero-inner"><div class="hero-top"><div><div class="eyebrow"><span></span> INDEX ENCYCLOPÉDIQUE / DBPEDIA 14</div><h1>Une entité,<br>mille <em>indices.</em></h1><p>Retrouvez une personne, un lieu ou un objet à partir de ce que vous en savez. Décrivez vos indices en anglais.</p></div><div class="corpus-summary"><div class="orb" aria-hidden="true"><div></div><div></div><div></div><span>✳</span></div><div class="stats"><div><strong id="corpus-size">1 400</strong><span>ENTITÉS</span></div><div><strong id="class-count">14</strong><span>CATÉGORIES</span></div></div></div></div>
-  <div class="search-wrap"><form id="search-form" class="search-form"><span class="search-icon" aria-hidden="true">⌕</span><div class="input-wrap"><input id="query" role="combobox" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" maxlength="500" aria-label="Description libre en anglais" placeholder="Décrivez une entité en anglais…" autocomplete="off" required><div id="suggestions" role="listbox" class="suggestions hidden"></div></div><kbd>/</kbd><button id="submit" type="submit">Rechercher <span>↗</span></button></form><div class="examples"><span>Exemples</span><button data-query="British coachbuilding business in Farnham Surrey that closed in 1972">Entreprise automobile</button><button data-query="Russian downhill skier who participated in the Sochi winter games">Athlète olympique</button><button data-query="Tropical carnivorous herb commonly called the fringed bladderwort">Plante carnivore</button></div></div></div></section>
-  <div class="container"><aside class="sidebar"><div class="panel-label"><h2>Méthode de recherche</h2><span>01</span></div><div class="method"><label><input name="method" type="radio" value="hybrid" checked><span><strong>Hybride</strong><small>Fusion des classements BM25 et MiniLM</small></span></label><label><input name="method" type="radio" value="bm25"><span><strong>Lexical · BM25</strong><small>Correspondance des termes</small></span></label><label><input name="method" type="radio" value="dense"><span><strong>Sémantique · MiniLM</strong><small>Similarité entre descriptions</small></span></label></div>
-    <div class="weight-panel" id="weight-panel"><label for="weight">Équilibre hybride <output id="weight-value">50 %</output></label><input id="weight" type="range" min="0" max="100" value="50" step="10"><div><span>Lexical</span><span>Sémantique</span></div></div>
-    <div class="panel-label"><h2>Catégories</h2><span>02</span></div><div id="facets" class="facet-list"><button class="facet active">Toutes</button></div><div class="panel-label history-label"><h2>Historique</h2><button id="clear-history" class="link-button">Effacer</button></div><div id="history" class="history"></div></aside>
-    <section class="results-section" aria-label="Résultats de recherche"><div class="results-head"><div><div class="label-small">EXPLORATION</div><h2>Résultats</h2></div><div class="result-tools"><span id="status" class="status" role="status">Chargement du moteur…</span><select id="limit" aria-label="Nombre de résultats"><option value="5">5 résultats</option><option value="10" selected>10 résultats</option><option value="20">20 résultats</option></select></div></div><details class="diagnostics" id="diagnostics"><summary>Analyse de la requête <span id="diagnostic-count"></span></summary><div id="diagnostic-info"></div></details><div id="results" aria-live="polite"></div></section></div>
-</main>
-<main id="eval-page" class="workspace-page hidden"><div class="page-title"><div class="eyebrow"><span></span> MESURES DE PERTINENCE</div><h1>Évaluation <em>quantitative.</em></h1><p id="eval-intro">Les trois méthodes utilisent le même corpus et les mêmes requêtes.</p></div><div id="metric-area" class="table-scroll"></div><p class="explanation">Recall@k mesure la présence de la cible dans les k premiers résultats. Le MRR mesure le rang réciproque moyen dans le classement complet. Le réglage hybride de référence est de 50/50. Le temps exclut la production des extraits.</p><div class="section-title"><h2>Requêtes de test</h2><span>Classements observés</span></div><div id="case-area" class="table-scroll"></div><div class="docs"><a href="https://huggingface.co/datasets/fancyzhx/dbpedia_14" target="_blank" rel="noopener">Source du corpus ↗</a><a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2" target="_blank" rel="noopener">Modèle MiniLM ↗</a></div></main>
-<main id="saved-page" class="workspace-page hidden"><div class="page-title"><div class="eyebrow"><span></span> COMPARAISON DE NOTICES</div><h1>Vos entités <em>retenues.</em></h1><p>Épinglez jusqu’à trois résultats pour examiner les notices côte à côte. Les scores affichés proviennent de la recherche lors de l’ajout.</p></div><div id="saved-list" class="compare-grid"></div></main>
-<footer class="foot"><span>ATLAS / DBpedia et Wikipédia · CC BY-SA 3.0</span><span>Sentence Transformers all-MiniLM-L6-v2</span></footer>
-</body></html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d171b" />
+    <title>ATLAS — Explorer les entités</title>
+    <script>
+      try {
+        const t = localStorage.getItem('atlas-scene-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+    <script defer src="scene.js"></script>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  </head>
+  <body class="landing">
+    <!-- Decorative scene -->
+    <div class="panorama" aria-hidden="true">
+      <canvas id="aurora"></canvas
+      ><svg
+        viewBox="0 0 1600 940"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <use class="stars" href="scene.svg#stars" />
+        <use href="scene.svg#landscape" /></svg
+      ><svg class="moon" aria-hidden="true" viewBox="1227 225 280 220">
+        <defs>
+          <linearGradient id="luna" x2="0.4" y2="1">
+            <stop stop-color="#fffbe3" />
+            <stop offset="1" stop-color="#ffbba9" />
+          </linearGradient>
+        </defs>
+        <circle cx="1367" cy="335" r="105" fill="#fff7e813" />
+        <circle cx="1367" cy="335" r="84" fill="#fff7e82d" />
+        <circle cx="1367" cy="335" r="65" fill="url(#luna)" />
+        <ellipse
+          cx="1367"
+          cy="335"
+          rx="133"
+          ry="23"
+          transform="rotate(-20 1367 335)"
+          fill="none"
+          stroke="#fff6e8"
+          opacity=".85"
+        />
+        <g id="satellite">
+          <circle r="12" fill="#fff" opacity=".28" />
+          <circle r="5" fill="#fff" />
+        </g>
+      </svg>
+    </div>
+
+    <header class="topbar">
+      <div class="top-inner">
+        <a class="brand" href="#search" aria-label="ATLAS, accueil"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="identity"
+            aria-hidden="true"
+            viewBox="0 0 48 48"
+            fill="none"
+          >
+            <circle cx="24" cy="24" r="23" fill="#2c2667" />
+            <circle cx="24" cy="24" r="16.2" stroke="#ada4ff" stroke-width="1.5" />
+            <ellipse
+              cx="24"
+              cy="24"
+              rx="23"
+              ry="8.4"
+              transform="rotate(-32 24 24)"
+              stroke="#ffbe96"
+              stroke-width="1.6"
+            />
+            <path d="M24 4L29 20L40 24L28 27L24 44L20 28L8 24L20 20Z" fill="#fff9eb" />
+            <path
+              d="M24 4V24L20 20ZM8 24H24L20 28ZM24 24L28 27L24 44ZM24 24L29 20L40 24Z"
+              fill="#a8a1ff"
+            />
+            <circle cx="24" cy="24" r="3" fill="#2c2667" />
+            <circle cx="40" cy="9" r="3.3" fill="#ffd29f" /></svg
+          ><span>ATLAS</span></a
+        >
+        <nav aria-label="Navigation">
+          <button class="nav active" id="nav-search">Recherche</button
+          ><button class="nav" id="nav-eval">Évaluation</button
+          ><button class="nav" id="nav-saved">Comparateur <small id="saved-count">0</small></button>
+        </nav>
+        <div class="header-actions">
+          <span class="online" id="status-model">Moteur local</span
+          ><button type="button" id="motion" aria-label="Mettre le décor en pause">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="pause"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M8 5v14M16 5v14"
+                stroke="currentColor"
+                stroke-width="4.2"
+                stroke-linecap="round"
+              /></svg
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="play"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" />
+            </svg></button
+          ><button class="theme" id="theme-toggle" aria-label="Changer de thème">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="sun-icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle cx="12" cy="12" r="5" fill="#ffcc6b" stroke="#ffda91" stroke-width="1.5" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"
+                stroke="#ffdb91"
+                stroke-width="1.9"
+                stroke-linecap="round"
+              /></svg
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="night-icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path d="M10 2.5a9.6 9.6 0 1 0 11.4 11.9A8.3 8.3 0 0 1 10 2.5Z" fill="currentColor" />
+              <path
+                d="M17.5 1.4l1.3 3.9 3.8 1.2-3.8 1.3-1.3 3.8-1.2-3.8-3.9-1.3 3.9-1.2Z"
+                fill="var(--accent)"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="search-page">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-top">
+            <div>
+              <div class="eyebrow"><span></span> DBpedia · Recherche d’entités</div>
+              <h1>Une entité,<br />mille <em>indices.</em></h1>
+              <p>Décrivez en anglais la personne, le lieu ou l’objet que vous recherchez.</p>
+            </div>
+            <div class="corpus-summary">
+              <div class="orb" aria-hidden="true">
+                <div></div>
+                <div></div>
+                <div></div>
+                <span>✳</span>
+              </div>
+              <div class="stats">
+                <div><strong id="corpus-size">1 400</strong><span>ENTITÉS</span></div>
+                <div><strong id="class-count">14</strong><span>CATÉGORIES</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <form id="search-form" class="search-form">
+              <span class="search-icon" aria-hidden="true"
+                ><svg
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 7 7" /></svg
+              ></span>
+              <div class="input-wrap">
+                <input
+                  id="query"
+                  role="combobox"
+                  aria-controls="suggestions"
+                  aria-expanded="false"
+                  aria-autocomplete="list"
+                  maxlength="500"
+                  aria-label="Description libre en anglais"
+                  placeholder="Rechercher en anglais…"
+                  autocomplete="off"
+                  required
+                />
+                <div id="suggestions" role="listbox" class="suggestions hidden"></div>
+              </div>
+              <kbd>/</kbd
+              ><button id="submit" aria-label="Rechercher" type="submit">
+                <span>Rechercher</span> →
+              </button>
+            </form>
+            <div class="examples">
+              <button
+                data-query="British coachbuilding business in Farnham Surrey that closed in 1972"
+              >
+                Carrossier britannique</button
+              ><button
+                data-query="Russian downhill skier who participated in the Sochi winter games"
+              >
+                Athlète olympique</button
+              ><button
+                data-query="Tropical carnivorous herb commonly called the fringed bladderwort"
+              >
+                Plante carnivore
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <button id="filters">Réglages et historique</button>
+      <div class="container">
+        <aside class="sidebar">
+          <div class="panel-label">
+            <h2>Méthode de recherche</h2>
+            <span>01</span>
+          </div>
+          <div class="method">
+            <label
+              ><input name="method" type="radio" value="hybrid" checked /><span
+                ><strong>Hybride</strong><small>Fusion des classements BM25 et MiniLM</small></span
+              ></label
+            ><label
+              ><input name="method" type="radio" value="bm25" /><span
+                ><strong>Lexical · BM25</strong><small>Correspondance des termes</small></span
+              ></label
+            ><label
+              ><input name="method" type="radio" value="dense" /><span
+                ><strong>Sémantique · MiniLM</strong
+                ><small>Similarité entre descriptions</small></span
+              ></label
+            >
+          </div>
+          <div class="weight-panel" id="weight-panel">
+            <label for="weight">Équilibre hybride <output id="weight-value">50 %</output></label
+            ><input id="weight" type="range" min="0" max="100" value="50" step="10" />
+            <div><span>Lexical</span><span>Sémantique</span></div>
+          </div>
+          <div class="panel-label">
+            <h2>Catégories</h2>
+            <span>02</span>
+          </div>
+          <div id="facets" class="facet-list"><button class="facet active">Toutes</button></div>
+          <div class="panel-label history-label">
+            <h2>Historique</h2>
+            <button id="clear-history" class="link-button">Effacer</button>
+          </div>
+          <div id="history" class="history"></div>
+        </aside>
+        <section class="results-section" aria-label="Résultats de recherche">
+          <div class="results-head">
+            <div>
+              <div class="label-small">EXPLORATION</div>
+              <h2>Résultats</h2>
+            </div>
+            <div class="result-tools">
+              <span id="status" class="status" role="status">Chargement du moteur…</span
+              ><select id="limit" aria-label="Nombre de résultats">
+                <option value="5">5 résultats</option>
+                <option value="10" selected>10 résultats</option>
+                <option value="20">20 résultats</option>
+              </select>
+            </div>
+          </div>
+          <details class="diagnostics" id="diagnostics">
+            <summary>Analyse de la requête <span id="diagnostic-count"></span></summary>
+            <div id="diagnostic-info"></div>
+          </details>
+          <div id="results" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <main id="eval-page" class="workspace-page hidden">
+      <div class="page-title">
+        <div class="eyebrow"><span></span> MESURES DE PERTINENCE</div>
+        <h1>Évaluation <em>quantitative.</em></h1>
+        <p id="eval-intro">Les trois méthodes utilisent le même corpus et les mêmes requêtes.</p>
+      </div>
+      <div id="metric-area" class="table-scroll"></div>
+      <p class="explanation">
+        Recall@k mesure la présence de la cible dans les k premiers résultats. Le MRR mesure le rang
+        réciproque moyen dans le classement complet. Le réglage hybride de référence est de 50/50.
+        Le temps exclut la production des extraits.
+      </p>
+      <div class="section-title">
+        <h2>Requêtes de test</h2>
+        <span>Classements observés</span>
+      </div>
+      <div id="case-area" class="table-scroll"></div>
+      <div class="docs">
+        <a href="https://huggingface.co/datasets/fancyzhx/dbpedia_14" target="_blank" rel="noopener"
+          >Source du corpus ↗</a
+        ><a
+          href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+          target="_blank"
+          rel="noopener"
+          >Modèle MiniLM ↗</a
+        >
+      </div>
+    </main>
+    <main id="saved-page" class="workspace-page hidden">
+      <div class="page-title">
+        <div class="eyebrow"><span></span> COMPARAISON DE NOTICES</div>
+        <h1>Vos entités <em>retenues.</em></h1>
+        <p>
+          Épinglez jusqu’à trois résultats pour examiner les notices côte à côte. Les scores
+          affichés proviennent de la recherche lors de l’ajout.
+        </p>
+      </div>
+      <div id="saved-list" class="compare-grid"></div>
+    </main>
+    <footer class="foot">
+      <span>ATLAS / DBpedia et Wikipédia · CC BY-SA 3.0</span
+      ><span>Sentence Transformers all-MiniLM-L6-v2</span>
+    </footer>
+  </body>
+</html>
